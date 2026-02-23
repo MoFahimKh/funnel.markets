@@ -1,0 +1,58 @@
+{
+  "address": "FeeQPG43qLm83ft6H9ufkxctDeBcFy9jH5yCgaiEXnuh",
+  "metadata": { "name": "fee_quoter", "version": "0.1.0", "spec": "0.1.0" },
+  "instructions": [
+    {
+      "name": "get_fee",
+      "discriminator": [115, 195, 235, 161, 25, 219, 60, 29],
+      "accounts": [
+        { "name": "config" },
+        { "name": "destChain" },
+        { "name": "billingTokenConfig" },
+        { "name": "linkTokenConfig" }
+      ],
+      "args": [
+        { "name": "dest_chain_selector", "type": "u64" },
+        { "name": "message", "type": { "defined": "SVM2AnyMessage" } }
+      ],
+      "returns": { "defined": "GetFeeResult" }
+    }
+  ],
+  "accounts": [],
+  "types": [
+    {
+      "name": "SVM2AnyMessage",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "receiver", "type": "bytes" },
+          { "name": "data", "type": "bytes" },
+          { "name": "token_amounts", "type": { "vec": { "defined": "SVMTokenAmount" } } },
+          { "name": "fee_token", "type": "publicKey" },
+          { "name": "extra_args", "type": "bytes" }
+        ]
+      }
+    },
+    {
+      "name": "SVMTokenAmount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "token", "type": "publicKey" },
+          { "name": "amount", "type": "u64" }
+        ]
+      }
+    },
+    {
+      "name": "GetFeeResult",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "amount", "type": "u64" },
+          { "name": "juels", "type": "u128" },
+          { "name": "token", "type": "publicKey" }
+        ]
+      }
+    }
+  ]
+}

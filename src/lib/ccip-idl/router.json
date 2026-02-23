@@ -1,0 +1,116 @@
+{
+  "address": "Ccip842gzYHhvdDkSyi2YVCoAWPbYJoApMFzSxQroE9C",
+  "metadata": {
+    "name": "ccip_router",
+    "version": "0.1.1",
+    "spec": "0.1.0"
+  },
+  "docs": [
+    "The `ccip_router` module contains the implementation of the Cross-Chain Interoperability Protocol (CCIP) Router."
+  ],
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [175, 175, 109, 31, 13, 152, 155, 237],
+      "accounts": [
+        { "name": "config", "writable": true },
+        { "name": "authority", "writable": true, "signer": true },
+        { "name": "systemProgram" },
+        { "name": "program" },
+        { "name": "programData" }
+      ],
+      "args": [
+        { "name": "svmChainSelector", "type": "u64" },
+        { "name": "feeAggregator", "type": "publicKey" },
+        { "name": "feeQuoter", "type": "publicKey" },
+        { "name": "linkTokenMint", "type": "publicKey" },
+        { "name": "rmnRemote", "type": "publicKey" }
+      ]
+    },
+    {
+      "name": "ccip_send",
+      "discriminator": [108, 216, 134, 191, 249, 234, 33, 84],
+      "accounts": [
+        { "name": "config" },
+        { "name": "destChainState", "writable": true },
+        { "name": "nonce", "writable": true },
+        { "name": "authority", "writable": true, "signer": true },
+        { "name": "systemProgram" },
+        { "name": "feeTokenProgram" },
+        { "name": "feeTokenMint" },
+        { "name": "feeTokenUserAssociatedAccount" },
+        { "name": "feeTokenReceiver", "writable": true },
+        { "name": "feeBillingSigner" },
+        { "name": "feeQuoter" },
+        { "name": "feeQuoterConfig" },
+        { "name": "feeQuoterDestChain" },
+        { "name": "feeQuoterBillingTokenConfig" },
+        { "name": "feeQuoterLinkTokenConfig" },
+        { "name": "rmnRemote" },
+        { "name": "rmnRemoteCurses" },
+        { "name": "rmnRemoteConfig" }
+      ],
+      "args": [
+        { "name": "destChainSelector", "type": "u64" },
+        { "name": "message", "type": { "defined": "SVM2AnyMessage" } },
+        { "name": "tokenIndexes", "type": "bytes" }
+      ],
+      "returns": { "array": ["u8", 32] }
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [155, 12, 170, 224, 30, 250, 204, 130],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "version", "type": "u8" },
+          { "name": "defaultCodeVersion", "type": { "defined": "CodeVersion" } },
+          { "name": "svmChainSelector", "type": "u64" },
+          { "name": "owner", "type": "publicKey" },
+          { "name": "proposedOwner", "type": "publicKey" },
+          { "name": "feeQuoter", "type": "publicKey" },
+          { "name": "rmnRemote", "type": "publicKey" },
+          { "name": "linkTokenMint", "type": "publicKey" },
+          { "name": "feeAggregator", "type": "publicKey" }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "SVM2AnyMessage",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "receiver", "type": "bytes" },
+          { "name": "data", "type": "bytes" },
+          {
+            "name": "tokenAmounts",
+            "type": { "vec": { "defined": "SVMTokenAmount" } }
+          },
+          { "name": "feeToken", "type": "publicKey" },
+          { "name": "extraArgs", "type": "bytes" }
+        ]
+      }
+    },
+    {
+      "name": "SVMTokenAmount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "token", "type": "publicKey" },
+          { "name": "amount", "type": "u64" }
+        ]
+      }
+    },
+    {
+      "name": "CodeVersion",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "Default" }, { "name": "V1" }]
+      }
+    }
+  ]
+}
